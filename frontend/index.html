@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ExpenseGuard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; color: #1a1a1a; }
+    input, select, textarea, button { font-size: 1rem; padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .row { display: flex; gap: 8px; }
+    .status-pending { color: #a66; }
+    .status-approved { color: #2a2; }
+    .status-rejected { color: #a22; }
+    #app { display: none; }
+    #login { display: block; }
+  </style>
+</head>
+<body>
+  <h1>ExpenseGuard</h1>
+
+  <div id="login" class="card">
+    <h2>Sign in</h2>
+    <input id="email" placeholder="email" />
+    <input id="password" type="password" placeholder="password" />
+    <button onclick="login()">Sign in</button>
+    <p><small>Seed accounts: employee@expenseguard.io / manager@expenseguard.io / finance.admin@expenseguard.io, password ChangeMe123!</small></p>
+  </div>
+
+  <div id="app">
+    <div class="card">
+      <h2>Submit expense</h2>
+      <input id="amount" type="number" placeholder="amount in cents" />
+      <input id="category" placeholder="category" />
+      <textarea id="description" placeholder="description"></textarea>
+      <input id="receipt" type="file" />
+      <button onclick="submitExpense()">Submit</button>
+    </div>
+    <div class="card">
+      <h2>Your expenses</h2>
+      <div id="expenses"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

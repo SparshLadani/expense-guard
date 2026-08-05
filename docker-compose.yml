@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: expenseguard
+      POSTGRES_PASSWORD: expenseguard
+      POSTGRES_DB: expenseguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://expenseguard:expenseguard@db:5432/expenseguard
+      JWT_SECRET: dev-secret-change-me
+      UPLOAD_FOLDER: /app/uploads
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    volumes:
+      - uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:
