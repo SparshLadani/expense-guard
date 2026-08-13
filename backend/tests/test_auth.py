@@ -1,6 +1,7 @@
 import os
 import sys
 import pytest
+from sqlalchemy.pool import StaticPool
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -13,8 +14,17 @@ from app import create_app, db  # noqa: E402
 def client():
     app = create_app()
     app.config["TESTING"] = True
-    with app.test_client() as client:
-        yield client
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "connect_args": {"check_same_thread": False},
+        "poolclass": StaticPool,
+    }
+
+    with app.app_context():
+        db.create_all()
+        with app.test_client() as client:
+            yield client
+        db.session.remove()
+        db.drop_all()
 
 
 def test_register_and_login(client):
