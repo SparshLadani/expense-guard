@@ -4,13 +4,6 @@ An internal expense management platform: employees submit expenses with
 receipts, managers approve or reject them, and finance admins export reports
 and sync the employee roster from HR systems.
 
-This repo is built as an **AppSec training and interview-prep project** —
-see `docs/ROADMAP.md` for how it's meant to be used. It is intentionally
-built to look and behave like a normal internal engineering team's codebase,
-not a deliberately-broken training lab. Treat it accordingly: read the code,
-run it, test it, don't assume anything is "safe by design" just because it's
-a demo.
-
 ## Architecture
 
 - **Frontend**: static HTML/JS served by nginx (`frontend/`), talks to the
@@ -122,4 +115,3 @@ POST   /api/admin/integrations/hris-sync (finance_admin)
 4. Track findings the way you would in a real engagement: what it is, how
    you found it, how you'd prove impact, how you'd prioritize it, and what
    the fix looks like.
-5. Move to `docs/ROADMAP.md` Milestone 2 once you've done a full pass.
