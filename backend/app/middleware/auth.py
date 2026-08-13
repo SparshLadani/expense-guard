@@ -37,7 +37,7 @@ def roles_required(*allowed_roles):
     def decorator(fn):
         @wraps(fn)
         def wrapper(*args, **kwargs):
-            role = g.token_payload.get("role")
+            role = g.current_user.role
             if role not in allowed_roles:
                 return jsonify({"error": "forbidden"}), 403
             return fn(*args, **kwargs)
