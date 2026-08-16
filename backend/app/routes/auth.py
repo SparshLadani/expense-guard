@@ -25,8 +25,7 @@ def register():
         email=email,
         password_hash=generate_password_hash(password),
         full_name=full_name,
-        role=data.get("role", "employee"),
-        manager_id=data.get("manager_id"),
+        role="employee",
     )
     db.session.add(user)
     db.session.commit()
@@ -34,8 +33,8 @@ def register():
     db.session.add(AuditLog(actor_id=user.id, action="register", target=f"user:{user.id}"))
     db.session.commit()
 
-    token = issue_token(user)
-    return jsonify({"token": token, "user": user.to_dict()}), 201
+    token = generate_token(user)
+    return jsonify({"token": token}), 201
 
 
 @auth_bp.route("/login", methods=["POST"])
